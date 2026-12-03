@@ -1,0 +1,130 @@
+﻿TAP version 13
+# Subtest: normalizes 081234567890
+ok 1 - normalizes 081234567890
+  ---
+  duration_ms: 4.2961
+  type: 'test'
+  ...
+# Subtest: normalizes 6281234567890
+ok 2 - normalizes 6281234567890
+  ---
+  duration_ms: 0.7683
+  type: 'test'
+  ...
+# Subtest: normalizes +6281234567890
+ok 3 - normalizes +6281234567890
+  ---
+  duration_ms: 0.215
+  type: 'test'
+  ...
+# Subtest: international and invalid numbers
+ok 4 - international and invalid numbers
+  ---
+  duration_ms: 0.6867
+  type: 'test'
+  ...
+# Subtest: validation rejects absent name, unchecked consent, unknown enum and honeypot
+ok 5 - validation rejects absent name, unchecked consent, unknown enum and honeypot
+  ---
+  duration_ms: 0.8425
+  type: 'test'
+  ...
+# Subtest: referrer excludes credentials, path and query
+ok 6 - referrer excludes credentials, path and query
+  ---
+  duration_ms: 0.3787
+  type: 'test'
+  ...
+# Subtest: formula-like values and hostile invitation URLs
+ok 7 - formula-like values and hostile invitation URLs
+  ---
+  duration_ms: 0.2777
+  type: 'test'
+  ...
+# Subtest: configuration defaults to closed
+ok 8 - configuration defaults to closed
+  ---
+  duration_ms: 0.2404
+  type: 'test'
+  ...
+# Subtest: registration returns a capability only after persistence mock resolves
+ok 9 - registration returns a capability only after persistence mock resolves
+  ---
+  duration_ms: 1.0021
+  type: 'test'
+  ...
+# Subtest: storage failures never return a capability or Google error
+ok 10 - storage failures never return a capability or Google error
+  ---
+  duration_ms: 0.6197
+  type: 'test'
+  ...
+# Subtest: blocks invalid origin
+ok 11 - blocks invalid origin
+  ---
+  duration_ms: 0.1682
+  type: 'test'
+  ...
+# Subtest: blocks registration while paused
+ok 12 - blocks registration while paused
+  ---
+  duration_ms: 0.1189
+  type: 'test'
+  ...
+# Subtest: rejects oversized and malformed JSON
+ok 13 - rejects oversized and malformed JSON
+  ---
+  duration_ms: 1.0569
+  type: 'test'
+  ...
+# Subtest: rate limiter returns 429
+ok 14 - rate limiter returns 429
+  ---
+  duration_ms: 0.2378
+  type: 'test'
+  ...
+# Subtest: redirect rejects changed and expired tickets
+ok 15 - redirect rejects changed and expired tickets
+  ---
+  duration_ms: 0.331
+  type: 'test'
+  ...
+# Subtest: redirect records request and returns the configured location
+ok 16 - redirect records request and returns the configured location
+  ---
+  duration_ms: 0.222
+  type: 'test'
+  ...
+# Subtest: concurrent registration reserves one Sheets row and retains the original data
+ok 17 - concurrent registration reserves one Sheets row and retains the original data
+  ---
+  duration_ms: 1638.9133
+  type: 'test'
+  ...
+# Subtest: retry after an ambiguous Sheets write uses the same row and original timestamp
+ok 18 - retry after an ambiguous Sheets write uses the same row and original timestamp
+  ---
+  duration_ms: 1413.4042
+  type: 'test'
+  ...
+# Subtest: redirect records a stable first timestamp and refuses expired capabilities
+ok 19 - redirect records a stable first timestamp and refuses expired capabilities
+  ---
+  duration_ms: 1748.907
+  type: 'test'
+  ...
+# Subtest: durable limiter refuses the 21st attempt from the same source
+ok 20 - durable limiter refuses the 21st attempt from the same source
+  ---
+  duration_ms: 1666.214
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6837.3955
