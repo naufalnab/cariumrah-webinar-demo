@@ -1,0 +1,10 @@
+{
+  "release": "CU-MK-004",
+  "baseline": "189e7a94d8a5b0d0f8eb0fbd771a2f9495b3d27c",
+  "registrationEnabled": false,
+  "productionAcceptance": "pending",
+  "tests": {
+    "nodePassed": 20,
+    "browserScenariosPassed": 3
+  }
+}

@@ -6,3 +6,9 @@ CU-WEB-HERO-001_poster.webp
 qa-evidence/
 *.log
 __pycache__/
+
+node_modules/
+dist/
+.env*
+!.env.example
+.vercel/

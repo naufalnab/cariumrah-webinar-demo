@@ -338,6 +338,65 @@
       </div>
     </section>
 
+    <section class="section section--ivory" id="registration-live" hidden>
+      <div class="wrap form-layout">
+        <div>
+          <h2 tabindex="-1">Daftar Webinar Hijrah ke Madinah</h2>
+          <p class="lead">Isi data pendaftaran berikut. Setelah berhasil mendaftar, Anda akan diarahkan ke grup WhatsApp resmi webinar untuk mendapatkan informasi selanjutnya.</p>
+          <details class="demo-notice">
+            <summary>Pemberitahuan privasi</summary>
+            <p>Cari Umrah menggunakan data ini untuk administrasi dan komunikasi webinar. Data Anda tidak akan ditampilkan kepada publik. Untuk meminta akses, koreksi, atau penghapusan data, hubungi Cari Umrah melalui kontak resmi.</p>
+          </details>
+        </div>
+        <div class="form-card">
+          <form method="post" autocomplete="on">
+            <p class="form-sub">Kolom bertanda * wajib diisi.</p>
+            <div class="fields-grid">
+              <div class="field">
+                <label for="live-name">Nama lengkap *</label>
+                <input id="live-name" name="full_name" autocomplete="name" required minlength="2" maxlength="100">
+              </div>
+              <div class="field">
+                <label for="live-whatsapp">Nomor WhatsApp *</label>
+                <input id="live-whatsapp" name="whatsapp" type="tel" autocomplete="tel" required minlength="7" maxlength="32" aria-describedby="phone-help">
+                <small id="phone-help">Gunakan awalan 08 untuk Indonesia atau kode negara, misalnya +60.</small>
+              </div>
+              <div class="field">
+                <label for="live-city">Domisili *</label>
+                <input id="live-city" name="domicile" autocomplete="address-level2" required minlength="2" maxlength="100">
+              </div>
+              <div class="field">
+                <label for="live-job">Pekerjaan (opsional)</label>
+                <input id="live-job" name="occupation" autocomplete="organization-title" maxlength="100">
+              </div>
+              <div class="field field--full">
+                <label for="live-interest">Ketertarikan utama *</label>
+                <select id="live-interest" name="primary_interest" required><option value="">Pilih ketertarikan</option></select>
+              </div>
+              <div class="field field--full">
+                <label for="live-timeline">Rencana waktu hijrah (opsional)</label>
+                <select id="live-timeline" name="hijrah_timeline"><option value="">Pilih rencana</option></select>
+              </div>
+              <div hidden><label for="live-website">Situs web</label><input id="live-website" name="website" tabindex="-1" autocomplete="off"></div>
+              <label class="consent-row field--full">
+                <input type="checkbox" name="webinar_consent" required>
+                <span>Saya bersedia data pendaftaran saya digunakan oleh Cari Umrah untuk keperluan administrasi, komunikasi, dan penyampaian informasi terkait webinar ini. *</span>
+              </label>
+            </div>
+            <p class="form-disclaimer">Setelah pendaftaran berhasil, Anda akan diarahkan ke grup WhatsApp webinar.</p>
+            <div class="form-actions"><button class="btn-primary" type="submit">Daftar &amp; Masuk Grup WhatsApp</button></div>
+          </form>
+          <p class="form-sub" role="status" aria-live="polite"></p>
+          <section class="form-result" hidden tabindex="-1">
+            <h3>Pendaftaran Berhasil!</h3>
+            <p>Alhamdulillah, pendaftaran Anda telah berhasil.</p>
+            <p>Anda akan diarahkan ke grup WhatsApp webinar untuk mendapatkan informasi selanjutnya.</p>
+            <a class="btn-primary" rel="noreferrer">Masuk Grup WhatsApp</a>
+          </section>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 06: REGISTRATION SIMULATION -->
     <section class="section section--ivory" id="daftar">
       <div class="wrap form-layout">
