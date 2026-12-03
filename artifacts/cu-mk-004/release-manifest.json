@@ -1,0 +1,14 @@
+{
+  "release": "CU-MK-004",
+  "status": "CU_MK_004_READY_FOR_CONFIGURATION",
+  "baseline": "189e7a94d8a5b0d0f8eb0fbd771a2f9495b3d27c",
+  "implementationCommit": "20cce9a65ec15b61a4186dd75c0da384fb003f5f",
+  "registrationEnabled": false,
+  "pullRequest": "https://github.com/naufalnab/cariumrah-webinar-demo/pull/1",
+  "backend": "https://cariumrah-webinar-api.vercel.app",
+  "productionAcceptance": "pending",
+  "tests": {
+    "nodePassed": 20,
+    "browserScenariosPassed": 3
+  }
+}

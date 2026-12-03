@@ -1,0 +1,26 @@
+{
+  "checkedOn": "2026-12-03",
+  "landing": {
+    "url": "https://naufalnab.github.io/cariumrah-webinar-demo/",
+    "httpStatus": 200,
+    "mode": "demo"
+  },
+  "backend": {
+    "deployment": "dpl_BizHSh8L1i4eQngk274fPQFa8n48",
+    "url": "https://cariumrah-webinar-api.vercel.app",
+    "state": "READY",
+    "sourceCommit": "20cce9a65ec15b61a4186dd75c0da384fb003f5f",
+    "health": 200,
+    "registrationStatus": 200,
+    "enabled": false,
+    "register": 403,
+    "corsPreflight": 204
+  },
+  "crm": {
+    "tabs": 7,
+    "dashboardMetrics": 10,
+    "emptyDashboardValue": 0,
+    "publicSharing": false,
+    "apiWriteVerified": false
+  }
+}

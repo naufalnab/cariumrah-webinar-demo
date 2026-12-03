@@ -1,0 +1,31 @@
+{
+  "name": "cariumrah-webinar-demo",
+  "version": "1.0.0",
+  "description": "**Cinematic Scroll Experience** (*The Gateway to a New Chapter*) — an internal interactive webinar prototype for Cari Umrah × Umrah Provider.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.js",
+    "build": "node scripts/build.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/naufalnab/cariumrah-webinar-demo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/naufalnab/cariumrah-webinar-demo/issues"
+  },
+  "homepage": "https://github.com/naufalnab/cariumrah-webinar-demo#readme",
+  "dependencies": {
+    "google-auth-library": "^11.3.4",
+    "libphonenumber-js": "^1.13.17",
+    "pg": "^8.23.1"
+  },
+  "private": true,
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1"
+  }
+}

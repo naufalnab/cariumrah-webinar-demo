@@ -5,6 +5,8 @@ import { initCinematicScroll } from './cinematic-scroll.js';
 import { initReveal } from './reveal.js';
 import { initRegistrationDemo } from './registration-demo.js';
 
+import { initRegistration } from './registration.js';
+
 function initNavigation() {
   const header = document.getElementById('site-header');
   const toggle = document.getElementById('nav-toggle');
@@ -52,4 +54,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initCinematicScroll();
   initReveal();
   initRegistrationDemo();
+  void initRegistration();
 });
