@@ -1,0 +1,498 @@
+/* Cari Umrah x Umrah Provider — CU-MK-004 V002
+   Editorial sections, timeline, concept showcase, registration simulation, FAQ, footer */
+
+.section {
+  padding: 88px 0;
+}
+
+.section--ivory {
+  background: var(--color-ivory);
+}
+
+.section--warm {
+  background: var(--color-ivory-warm);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.section--forest {
+  background: var(--color-green-deep);
+  color: var(--color-ivory);
+}
+
+.section--forest .eyebrow {
+  color: var(--color-gold);
+}
+
+.section--forest .lead {
+  color: #D2E0DA;
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+
+.section-header h2 {
+  font-size: clamp(30px, 3.8vw, 48px);
+  letter-spacing: -0.025em;
+  margin: 14px 0 18px;
+}
+
+.lead {
+  font-size: 17.5px;
+  line-height: 1.68;
+  color: var(--color-sage);
+  margin: 0;
+}
+
+/* Section 02: Intro + Editorial Pillars */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: end;
+}
+
+.intro-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-line);
+}
+
+.pillar-item strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--color-green-deep);
+  margin-bottom: 4px;
+}
+
+.pillar-item span {
+  font-size: 13.5px;
+  color: var(--color-sage);
+}
+
+/* Section 03: Four Educational Topics */
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.topic-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-editorial);
+}
+
+.topic-card:hover {
+  border-color: var(--color-sandstone);
+  transform: translateY(-2px);
+}
+
+.topic-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.topic-num {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--color-gold-muted);
+  line-height: 1;
+}
+
+.topic-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-green-deep);
+  opacity: 0.78;
+}
+
+.topic-card h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.28;
+  margin: 0 0 10px;
+  color: var(--color-forest);
+}
+
+.topic-card p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--color-sage);
+  margin: 0;
+}
+
+/* Section 04: Customer Journey Timeline */
+.journey-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid #D3DBD4;
+}
+
+.timeline-item:first-child {
+  padding-top: 0;
+}
+
+.timeline-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.timeline-step {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-gold-muted);
+  line-height: 1.3;
+}
+
+.timeline-body h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--color-forest);
+}
+
+.timeline-body p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--color-sage);
+}
+
+/* Section 05: Webinar Concept & Official Poster */
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.concept-poster-frame {
+  max-width: 400px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(210, 173, 106, 0.45);
+  background: var(--color-forest);
+}
+
+.concept-poster-frame img {
+  width: 100%;
+  display: block;
+}
+
+.concept-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.concept-fact {
+  border: 1px solid rgba(234, 217, 181, 0.2);
+  background: rgba(16, 45, 40, 0.55);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.concept-fact span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 4px;
+}
+
+.concept-fact strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-ivory);
+}
+
+.concept-note {
+  font-size: 13px;
+  color: #BDD0C8;
+  margin: 0;
+}
+
+/* Section 06: Registration Simulation */
+.form-layout {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 52px;
+  align-items: start;
+}
+
+.demo-notice {
+  margin-top: 26px;
+  padding: 18px 20px;
+  background: #F2ECE0;
+  border-left: 3px solid var(--color-gold);
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+  color: var(--color-forest);
+}
+
+.demo-notice strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-green-deep);
+}
+
+.form-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.form-card h3 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  margin: 0 0 6px;
+  color: var(--color-forest);
+}
+
+.form-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--color-sage);
+}
+
+.fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--color-forest);
+}
+
+.field input:not([type='checkbox']),
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #B9C9C1;
+  border-radius: 6px;
+  background: var(--color-white);
+  color: var(--color-forest);
+  font-size: 15px;
+  transition: border-color 0.2s ease;
+}
+
+.field input:not([type='checkbox']):hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--color-green-deep);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--color-forest);
+  padding-top: 4px;
+}
+
+.consent-row input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--color-green-deep);
+}
+
+.form-disclaimer {
+  margin: 16px 0 0;
+  font-size: 12.5px;
+  color: var(--color-sage);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.form-actions .btn-primary {
+  flex: 1;
+}
+
+.form-result {
+  margin-top: 20px;
+  border: 1px solid #BBD1C7;
+  background: #EDF5EF;
+  border-radius: 10px;
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+
+.form-result h4 {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  margin: 0 0 6px;
+  color: var(--color-green-deep);
+}
+
+.form-result dl {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 10px 16px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.form-result dt {
+  color: var(--color-sage);
+}
+
+.form-result dd {
+  margin: 0;
+  font-weight: 650;
+  color: var(--color-forest);
+}
+
+/* Section 07: FAQ */
+.faq-wrap {
+  max-width: 820px;
+}
+
+.faq-list {
+  border-top: 1px solid var(--color-line);
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--color-line);
+  padding: 20px 0;
+}
+
+.faq-list summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--color-forest);
+  cursor: pointer;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: '+';
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--color-gold-muted);
+  flex-shrink: 0;
+}
+
+.faq-list details[open] summary::after {
+  content: '−';
+}
+
+.faq-list details p {
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: var(--color-sage);
+  max-width: 70ch;
+}
+
+/* Section 08: Footer */
+.site-footer {
+  background: var(--color-forest);
+  color: var(--color-cream);
+  padding: 40px 0;
+  border-top: 1px solid rgba(210, 173, 106, 0.25);
+  font-size: 13.5px;
+}
+
+.footer-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-brand img {
+  width: 38px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: var(--color-cream);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--color-gold);
+}

@@ -1,0 +1,175 @@
+/* Cari Umrah x Umrah Provider — CU-MK-004 V002
+   Responsive breakpoints: Desktop (1920/1440/1366), Tablet (1024/768), Mobile (430/390/375/320) */
+
+@media (max-width: 1080px) {
+  .topics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .intro-grid,
+  .journey-grid,
+  .concept-grid,
+  .form-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .cinematic-scroll {
+    height: 260vh;
+  }
+}
+
+@media (max-width: 820px) {
+  .wrap {
+    padding: 0 22px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .intro-pillars {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cinematic-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(7, 61, 54, 0.78) 0%,
+        rgba(7, 61, 54, 0.34) 36%,
+        rgba(16, 45, 40, 0.68) 72%,
+        rgba(16, 45, 40, 0.92) 100%
+      );
+  }
+
+  /* Shift focal point right so the Green Dome stays visible on tablet/mobile */
+  .cinematic-poster,
+  .cinematic-video {
+    object-position: 72% 45%;
+  }
+
+  .cinematic-content {
+    align-items: flex-end;
+    padding-top: 112px;
+    padding-bottom: 96px;
+  }
+
+  .cinematic-stage {
+    max-width: 100%;
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    padding: 0 18px;
+  }
+
+  .prototype-bar {
+    font-size: 10.5px;
+    padding: 5px 10px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .cinematic-scroll {
+    height: 230vh;
+  }
+
+  .cinematic-poster,
+  .cinematic-video {
+    object-position: 76% 42%;
+  }
+
+  .cinematic-content {
+    padding-bottom: 96px;
+  }
+
+  .chapter-meta,
+  .chapter[data-chapter="0"] .btn-ghost-light {
+    display: none;
+  }
+
+  .hero-skip-cta {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .cinematic-stage {
+    min-height: 290px;
+  }
+
+  .chapter-headline {
+    font-size: clamp(28px, 7.6vw, 38px);
+  }
+
+  .chapter-copy {
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+
+  .chapter-actions .btn-primary,
+  .chapter-actions .btn-ghost-light {
+    width: 100%;
+  }
+
+  .scroll-cue {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .scroll-cue-line {
+    width: 18px;
+  }
+
+  .topics-grid,
+  .fields-grid,
+  .concept-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card {
+    padding: 22px 18px;
+  }
+
+  .form-result dl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .btn-primary,
+  .form-actions .btn-secondary {
+    width: 100%;
+  }
+
+  .footer-grid {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 360px) {
+  .chapter-headline {
+    font-size: 26px;
+  }
+
+  .chapter-meta {
+    display: none;
+  }
+}

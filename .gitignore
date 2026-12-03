@@ -1,0 +1,8 @@
+# Untracked source originals in root (kept locally, not duplicated in git)
+CU-WEB-HERO-001_scroll_1080p.mp4
+CU-WEB-HERO-001_poster.webp
+
+# Local QA evidence & logs
+qa-evidence/
+*.log
+__pycache__/
