@@ -57,6 +57,8 @@ def run(browser, context_options, label):
     page.goto(origin + "/?utm_source=instagram&utm_content=bio", wait_until="domcontentloaded")
     live = page.locator("#registration-live")
     expect(live).to_be_visible()
+    expect(page.locator(".prototype-bar")).to_be_hidden()
+    expect(page.locator("#registration-privacy-answer")).to_contain_text("menyimpan data")
     assert page.locator('a[href="#registration-live"]').count() >= 5
     if context_options.get("is_mobile"):
         live.scroll_into_view_if_needed()

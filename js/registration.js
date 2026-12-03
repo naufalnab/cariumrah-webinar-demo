@@ -51,6 +51,9 @@ export async function initRegistration() {
       requestAnimationFrame(() => heading.focus({ preventScroll: true }));
     });
   });
+  document.querySelector('.prototype-bar').hidden = true;
+  document.querySelector('#registration-privacy-answer').textContent =
+    'Ya. Cari Umrah menyimpan data yang Anda kirim untuk administrasi dan komunikasi webinar.';
   document.querySelector('#daftar').hidden = true;
   section.hidden = false;
   const view = new IntersectionObserver((entries) => {
