@@ -1,4 +1,5 @@
 import { apiOrigin } from './funnel-config.js';
+import { registrationClosed } from './event-config.js';
 import { interests, timelines, utmFields } from './webinar-options.js';
 
 const section = document.querySelector('#registration-live');
@@ -19,18 +20,33 @@ function attribution() {
   return data;
 }
 
+const stateMessages = {
+  not_open: 'Pendaftaran belum dibuka. Informasi pendaftaran segera hadir.',
+  unavailable: 'Pendaftaran sedang tidak dapat diakses. Silakan coba lagi beberapa saat lagi.',
+  closed: 'Pendaftaran sudah ditutup.',
+};
+
+// With a configured backend that is not accepting registrations, never offer the demo form instead.
+function showState(state) {
+  document.querySelectorAll('[data-registration-state]').forEach((node) => { node.textContent = stateMessages[state]; });
+  if (!apiOrigin) return;
+  const demo = document.querySelector('#daftar .form-card');
+  if (demo) demo.hidden = true;
+}
+
 export async function initRegistration() {
+  if (registrationClosed) return showState('closed');
   if (!apiOrigin || !section) return;
   const source = attribution();
   event('landing_page_view');
   let settings;
   try {
     const response = await fetch(apiOrigin + '/api/registration-status', { signal: AbortSignal.timeout(5000) });
-    if (!response.ok) return;
+    if (!response.ok) return showState('unavailable');
     settings = await response.json();
-    if (!settings.enabled) return;
+    if (!settings.enabled) return showState('not_open');
   } catch {
-    return;
+    return showState('unavailable');
   }
 
   const form = section.querySelector('form');
@@ -51,9 +67,12 @@ export async function initRegistration() {
       requestAnimationFrame(() => heading.focus({ preventScroll: true }));
     });
   });
-  document.querySelector('.prototype-bar').hidden = true;
-  document.querySelector('#registration-privacy-answer').textContent =
-    'Ya. Cari Umrah menyimpan data yang Anda kirim untuk administrasi dan komunikasi webinar.';
+  const prototypeBar = document.querySelector('.prototype-bar');
+  if (prototypeBar) prototypeBar.hidden = true;
+  const privacyAnswer = document.querySelector('#registration-privacy-answer');
+  if (privacyAnswer) {
+    privacyAnswer.textContent = 'Ya. Cari Umrah menyimpan data yang Anda kirim untuk administrasi dan komunikasi webinar.';
+  }
   document.querySelector('#daftar').hidden = true;
   section.hidden = false;
   const view = new IntersectionObserver((entries) => {

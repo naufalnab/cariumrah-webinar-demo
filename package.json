@@ -1,11 +1,12 @@
 {
   "name": "cariumrah-webinar-demo",
   "version": "1.0.0",
-  "description": "**Cinematic Scroll Experience** (*The Gateway to a New Chapter*) — an internal interactive webinar prototype for Cari Umrah × Umrah Provider.",
+  "description": "**Cinematic Scroll Experience** (*The Gateway to a New Chapter*) \u2014 an internal interactive webinar prototype for Cari Umrah \u00d7 Umroh Provider.",
   "scripts": {
     "test": "node --test tests/*.test.js",
     "check": "node scripts/check.js",
-    "build": "node scripts/build.js"
+    "build": "node scripts/build.js",
+    "build:route": "node scripts/build-route.js"
   },
   "repository": {
     "type": "git",
