@@ -1,3 +1,4 @@
+import { sheetsAuthConfigured } from './sheets-auth.js';
 import { inviteUrl, validate } from './validation.js';
 import { allowAttempt, registerLead, requestRedirect } from './storage.js';
 
@@ -15,8 +16,8 @@ export function config(env = process.env) {
   const destination = inviteUrl(env.WHATSAPP_WEBINAR_GROUP_URL);
   const enabled = env.REGISTRATION_ENABLED === 'true' && destination && origins.length &&
     /^https:\/\//.test(landingPage) && (env.REGISTRATION_HASH_SECRET?.length ?? 0) >= 32 &&
-    [env.DATABASE_URL, env.GOOGLE_SHEETS_SPREADSHEET_ID, env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-      env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY].every(Boolean);
+    [env.DATABASE_URL, env.GOOGLE_SHEETS_SPREADSHEET_ID].every(Boolean) &&
+    sheetsAuthConfigured(env);
   return { enabled: Boolean(enabled), origins, landingPage, destination,
     webinarId: env.WEBINAR_ID ?? 'CU-WBN-001', consentVersion: env.CONSENT_VERSION ?? '1.0' };
 }

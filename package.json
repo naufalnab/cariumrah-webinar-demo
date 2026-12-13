@@ -1,7 +1,7 @@
 {
   "name": "cariumrah-webinar-demo",
   "version": "1.0.0",
-  "description": "**Cinematic Scroll Experience** (*The Gateway to a New Chapter*) \u2014 an internal interactive webinar prototype for Cari Umrah \u00d7 Umroh Provider.",
+  "description": "**Cinematic Scroll Experience** (*The Gateway to a New Chapter*) — an internal interactive webinar prototype for Cari Umrah × Umroh Provider.",
   "scripts": {
     "test": "node --test tests/*.test.js",
     "check": "node scripts/check.js",
@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/naufalnab/cariumrah-webinar-demo#readme",
   "dependencies": {
+    "@vercel/oidc": "6.0.0",
     "google-auth-library": "^11.3.4",
     "libphonenumber-js": "^1.13.17",
     "pg": "^8.23.1"
