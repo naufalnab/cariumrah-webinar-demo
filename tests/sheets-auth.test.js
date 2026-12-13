@@ -71,3 +71,15 @@ test('auth readiness never bypasses registration flag or missing database', () =
   assert.equal(config({...other, ...wif, REGISTRATION_ENABLED:'false'}).enabled, false);
   assert.equal(config({...other, ...wif, DATABASE_URL:undefined}).enabled, false);
 });
+
+test('opt-in preview origin uses only the exact Vercel deployment', () => {
+  const env = {...other, ...wif, WEBINAR_PREVIEW_SAME_ORIGIN:'true', VERCEL_URL:'test-preview.vercel.app'};
+  const settings = config(env);
+  assert.deepEqual(settings.origins, ['https://test-preview.vercel.app']);
+  assert.equal(settings.landingPage, 'https://test-preview.vercel.app/');
+  assert.equal(settings.enabled, true);
+  for (const patch of [{VERCEL_ENV:'production'}, {VERCEL_URL:'unexpected.example'}, {WEBINAR_PREVIEW_SAME_ORIGIN:'false'}]) {
+    assert.equal(config({...env,...patch}).previewHost,null);
+    assert.deepEqual(config({...env,...patch}).origins, ['https://landing.example']);
+  }
+});

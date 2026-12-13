@@ -11,14 +11,17 @@ const messages = {
 };
 
 export function config(env = process.env) {
-  const origins = (env.ALLOWED_ORIGINS ?? '').split(',').map((origin) => origin.trim()).filter(Boolean);
-  const landingPage = env.PUBLIC_LANDING_PAGE_URL ?? '';
+  const previewHost = env.VERCEL_ENV === 'preview' && env.WEBINAR_PREVIEW_SAME_ORIGIN === 'true' &&
+    /^[a-z0-9-]+\.vercel\.app$/.test(env.VERCEL_URL ?? '') ? env.VERCEL_URL : null;
+  const origins = previewHost ? ['https://' + previewHost] :
+    (env.ALLOWED_ORIGINS ?? '').split(',').map((origin) => origin.trim()).filter(Boolean);
+  const landingPage = previewHost ? 'https://' + previewHost + '/' : env.PUBLIC_LANDING_PAGE_URL ?? '';
   const destination = inviteUrl(env.WHATSAPP_WEBINAR_GROUP_URL);
   const enabled = env.REGISTRATION_ENABLED === 'true' && destination && origins.length &&
     /^https:\/\//.test(landingPage) && (env.REGISTRATION_HASH_SECRET?.length ?? 0) >= 32 &&
     [env.DATABASE_URL, env.GOOGLE_SHEETS_SPREADSHEET_ID].every(Boolean) &&
     sheetsAuthConfigured(env);
-  return { enabled: Boolean(enabled), origins, landingPage, destination,
+  return { enabled: Boolean(enabled), origins, landingPage, destination, previewHost,
     webinarId: env.WEBINAR_ID ?? 'CU-WBN-001', consentVersion: env.CONSENT_VERSION ?? '1.0' };
 }
 
@@ -73,7 +76,10 @@ export function handler(route, dependencies = {}) {
     }
     if (route === 'health') return json(response, 200, { service: 'webinar-funnel' });
     if (route === 'registration-status') {
-      if (!allowed) return fail(response, 403, 'CLOSED');
+      const sameOriginPreview = !origin && settings.previewHost &&
+        request.headers.host === settings.previewHost &&
+        request.headers['sec-fetch-site'] === 'same-origin';
+      if (!allowed && !sameOriginPreview) return fail(response, 403, 'CLOSED');
       return json(response, 200, { enabled: settings.enabled, webinar_id: settings.webinarId,
         consent_version: settings.consentVersion });
     }
