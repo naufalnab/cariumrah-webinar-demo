@@ -81,3 +81,13 @@ test('redirect records request and returns the configured location', async () =>
   assert.equal(response.statusCode, 303);
   assert.equal(response.headers.Location, settings.destination);
 });
+
+test('same-origin preview status works without an Origin header on browser GET', async () => {
+  const previewSettings = {...settings, origins:['https://test-preview.vercel.app'], previewHost:'test-preview.vercel.app'};
+  const headers = {origin:undefined,host:'test-preview.vercel.app','sec-fetch-site':'same-origin'};
+  assert.equal((await call('registration-status',{headers,deps:{settings:previewSettings}})).statusCode,200);
+  for (const patch of [{host:'other.vercel.app'}, {'sec-fetch-site':'cross-site'}, {origin:'https://untrusted.example'}]) {
+    assert.equal((await call('registration-status',{headers:{...headers,...patch},deps:{settings:previewSettings}})).statusCode,403);
+  }
+  assert.equal((await call('register',{headers,deps:{settings:previewSettings}})).statusCode,403);
+});

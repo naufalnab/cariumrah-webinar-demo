@@ -61,6 +61,7 @@ class SubpathHandler(http.server.SimpleHTTPRequestHandler):
 
 
 class ThreadedHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
+    request_queue_size = 128  # default 5 can reset parallel module requests
     daemon_threads = True
 
 
