@@ -16,6 +16,8 @@ OUT = ROOT / os.environ.get("EVIDENCE_DIR", "artifacts/cu-mk-004/v003/continuati
 SHOTS = OUT / "screenshots"
 SHOTS.mkdir(parents=True, exist_ok=True)
 WEB, API = "http://127.0.0.1:4183", "http://127.0.0.1:4184"
+ROUTE_BUILD = os.environ.get("WEBINAR_ROUTE_STAGING") == "1"
+LANDING = WEB + ("/webinar/hijrah" if ROUTE_BUILD else "/")
 results = []
 
 
@@ -68,7 +70,7 @@ def open_page(browser, path="/", **options):
     page.errors = []
     page.on("pageerror", lambda error: page.errors.append(str(error)))
     page.on("console", lambda m: page.errors.append(m.text) if m.type == "error" else None)
-    page.goto(WEB + path, wait_until="load")
+    page.goto(LANDING + path.removeprefix("/") if ROUTE_BUILD else WEB + path, wait_until="load")
     return context, page
 
 
@@ -135,9 +137,18 @@ def run(playwright):
             must(page.locator("#jadwal time").get_attribute("datetime") == "2027-01-03T20:00:00+07:00")) and None)
 
     def canonical():
-        status = fetch("https://cariumrah.com/webinar/hijrah")[0]
-        must(status == 200, f"https://cariumrah.com/webinar/hijrah returned HTTP {status}; route is not deployed")
-    journey(8, "Canonical route in production", canonical)
+        status, _, html = fetch(LANDING)
+        must(status == 200)
+        if ROUTE_BUILD:
+            must('href="/webinar/hijrah/css/' in html and 'PROTOTYPE INTERNAL' not in html)
+            must(fetch(WEB + "/webinar/hijrah/js/app.js")[0] == 200)
+            return "Built canonical path on loopback, not production"
+        return "Root preview only; run WEBINAR_ROUTE_STAGING=1 for canonical candidate"
+    journey(8, "Local landing route", canonical)
+    if os.environ.get("LIVE_CANONICAL_CHECK") == "1":
+        journey(36, "Live canonical route", lambda: must(fetch("https://cariumrah.com/webinar/hijrah")[0] == 200))
+    else:
+        skip(36, "Live canonical route", "NOT_RUN", "Production hold; requires separately approved release")
 
     def closed_state():
         control("enabled?value=false")
@@ -273,7 +284,7 @@ def run(playwright):
         c = chromium.new_context(**desktop)
         p = c.new_page()
         p.route("**/api/registration-status", lambda route: route.abort())
-        p.goto(WEB)
+        p.goto(LANDING)
         expect(p.locator("#daftar [data-registration-state]")).to_contain_text("tidak dapat diakses")
         expect(p.locator("#form")).to_be_hidden()
         p.locator("#daftar").screenshot(path=str(SHOTS / "state-unavailable.png"), animations="disabled")
@@ -304,7 +315,9 @@ def run(playwright):
     webkit.close()
 
 
-server = subprocess.Popen(["node", "scripts/staging-server.js"], cwd=ROOT, stdout=subprocess.PIPE, text=True,
+if ROUTE_BUILD:
+    subprocess.run(["npm", "run", "build:route"], cwd=ROOT, check=True, env={**os.environ, "API_ORIGIN": ""})
+server = subprocess.Popen(["node", "scripts/staging-server.js"] + (["--route"] if ROUTE_BUILD else []), cwd=ROOT, stdout=subprocess.PIPE, text=True,
                           env={**os.environ, "WEB_PORT": "4183", "API_PORT": "4184"})
 try:
     server.stdout.readline()
@@ -318,3 +331,6 @@ results.sort(key=lambda item: item["id"])
 (OUT / "journeys.json").write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
 for item in results:
     print(item["id"], item["result"], item["name"], "" if item["result"] == "PASS" else item["note"])
+
+if any(item["result"] == "FAIL" for item in results):
+    raise SystemExit(1)
