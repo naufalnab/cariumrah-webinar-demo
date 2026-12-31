@@ -33,7 +33,7 @@ test('keyless preview config needs no permanent private key', () => {
   assert.equal(sheetsAuthConfigured(wif), true);
   assert.equal(config({ ...other, ...wif }).enabled, true);
 });
-test('WIF rejects production, development, and missing environment even with a legacy key', () => {
+test('Preview WIF rejects production, development, and missing environment even with a legacy key', () => {
   for (const environment of ['production', 'development', undefined]) {
     const env = { ...legacy, ...wif, VERCEL_ENV: environment };
     assert.equal(sheetsAuthConfigured(env), false);
@@ -81,5 +81,18 @@ test('opt-in preview origin uses only the exact Vercel deployment', () => {
   for (const patch of [{VERCEL_ENV:'production'}, {VERCEL_URL:'unexpected.example'}, {WEBINAR_PREVIEW_SAME_ORIGIN:'false'}]) {
     assert.equal(config({...env,...patch}).previewHost,null);
     assert.deepEqual(config({...env,...patch}).origins, ['https://landing.example']);
+  }
+});
+
+test('production WIF requires the exact production identity and does not open registration', () => {
+  const prod = { VERCEL_ENV: 'production', GOOGLE_AUTH_MODE: 'wif',
+    GOOGLE_SERVICE_ACCOUNT_EMAIL: 'webinar-production@cari-umrah-webinar.iam.gserviceaccount.com',
+    GOOGLE_WIF_AUDIENCE: '//iam.googleapis.com/projects/345770133263/locations/global/workloadIdentityPools/vercel-webinar-production/providers/vercel-production' };
+  assert.ok(createSheetsAuth(prod) instanceof IdentityPoolClient);
+  assert.equal(config({...other, ...prod}).enabled, true);
+  assert.equal(config({...other, ...prod, REGISTRATION_ENABLED:'false'}).enabled, false);
+  for (const patch of [{VERCEL_ENV:'preview'}, {GOOGLE_SERVICE_ACCOUNT_EMAIL:wif.GOOGLE_SERVICE_ACCOUNT_EMAIL},
+    {GOOGLE_WIF_AUDIENCE:wif.GOOGLE_WIF_AUDIENCE}]) {
+    assert.throws(() => createSheetsAuth({...prod, ...patch}), /SHEETS_AUTH_UNAVAILABLE/);
   }
 });

@@ -4,11 +4,20 @@ import { getVercelOidcToken } from '@vercel/oidc';
 const scopes = ['https://www.googleapis.com/auth/spreadsheets'];
 const validAudience = /^\/\/iam\.googleapis\.com\/projects\/\d+\/locations\/global\/workloadIdentityPools\/[a-z0-9-]+\/providers\/[a-z0-9-]+$/;
 
+const productionAccount = 'webinar-production@cari-umrah-webinar.iam.gserviceaccount.com';
+const productionAudience = '//iam.googleapis.com/projects/345770133263/locations/global/workloadIdentityPools/vercel-webinar-production/providers/vercel-production';
+
 export function sheetsAuthConfigured(env = process.env) {
   const mode = env.GOOGLE_AUTH_MODE ?? 'jwt';
   if (!env.GOOGLE_SERVICE_ACCOUNT_EMAIL) return false;
   if (mode === 'jwt') return Boolean(env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY);
+  if (mode === 'wif' && env.VERCEL_ENV === 'production') {
+    return env.GOOGLE_SERVICE_ACCOUNT_EMAIL === productionAccount &&
+      env.GOOGLE_WIF_AUDIENCE === productionAudience;
+  }
   if (mode === 'wif') return env.VERCEL_ENV === 'preview' &&
+    env.GOOGLE_SERVICE_ACCOUNT_EMAIL !== productionAccount &&
+    env.GOOGLE_WIF_AUDIENCE !== productionAudience &&
     validAudience.test(env.GOOGLE_WIF_AUDIENCE ?? '');
   return false;
 }

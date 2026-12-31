@@ -38,9 +38,9 @@ not establish live Google Sheets access, group membership, or a deployed route.
 For a real PostgreSQL check, supply TEST_DATABASE_URL for a fresh loopback-only
 throwaway database. Do not point this at shared or production storage.
 
-Preview-only keyless authentication requires an authorized test service account
+Keyless authentication in preview requires an authorized test service account
 and configured workload identity. Never use production credentials or real leads
 in preview. Deploy backend compatibility before enabling the canonical landing.
 A protected, isolated preview must be verified against its test database, test CRM
 and test invite before enabling a real staging integration test. Keep registration
-disabled on production until the owner approves the complete release checklist.
+disabled on production (including during production WIF configuration) until the owner approves the complete release checklist.
