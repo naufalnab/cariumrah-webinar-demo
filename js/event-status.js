@@ -11,11 +11,11 @@ export function eventState(now, ended = eventEnded, start = Date.parse(eventStar
   if (ended) return { phase: 'ended', parts, message: 'Webinar telah selesai.' };
   if (left === 0) {
     return { phase: 'started', parts, message: jakartaDay(now) === jakartaDay(start)
-      ? 'Webinar dijadwalkan sudah dimulai pukul 20.00 WIB.'
+      ? 'Webinar dijadwalkan sudah dimulai pukul 10.00 WIB.'
       : 'Waktu mulai yang dijadwalkan sudah lewat.' };
   }
   if (jakartaDay(now) === jakartaDay(start)) {
-    return { phase: 'today', parts, message: 'Webinar dijadwalkan hari ini pukul 20.00 WIB.' };
+    return { phase: 'today', parts, message: 'Webinar dijadwalkan hari ini pukul 10.00 WIB.' };
   }
   return { phase: 'upcoming', parts, message: '' };
 }

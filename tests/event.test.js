@@ -9,19 +9,19 @@ import { validate } from '../server/validation.js';
 const at = (iso) => eventState(Date.parse(iso), false);
 
 test('confirmed start is one instant in every time zone', () => {
-  assert.equal(new Date(eventStart).toISOString(), '2027-01-03T13:00:00.000Z');
-  assert.equal(Date.parse(eventStart), Date.parse('2027-01-03T16:00:00+03:00'));
+  assert.equal(new Date(eventStart).toISOString(), '2027-01-24T03:00:00.000Z');
+  assert.equal(Date.parse(eventStart), Date.parse('2027-01-24T06:00:00+03:00'));
 });
 test('countdown counts to the start and never goes negative', () => {
-  assert.deepEqual(at('2027-01-01T18:58:59+07:00').parts, { days: 2, hours: 1, minutes: 1, seconds: 1 });
+  assert.deepEqual(at('2027-01-22T08:58:59+07:00').parts, { days: 2, hours: 1, minutes: 1, seconds: 1 });
   assert.deepEqual(at('2027-02-01T00:00:00Z').parts, { days: 0, hours: 0, minutes: 0, seconds: 0 });
 });
 test('event-day, start and later states without an invented end', () => {
-  assert.equal(at('2027-01-02T23:59:59+07:00').phase, 'upcoming');
-  assert.equal(at('2027-01-03T00:00:00+07:00').phase, 'today');
-  assert.equal(at('2027-01-03T20:00:00+07:00').phase, 'started');
-  assert.doesNotMatch(at('2027-01-05T00:00:00+07:00').message, /selesai/);
-  assert.equal(eventState(Date.parse('2027-01-05T00:00:00Z'), true).phase, 'ended');
+  assert.equal(at('2027-01-23T23:59:59+07:00').phase, 'upcoming');
+  assert.equal(at('2027-01-24T00:00:00+07:00').phase, 'today');
+  assert.equal(at('2027-01-24T10:00:00+07:00').phase, 'started');
+  assert.doesNotMatch(at('2027-01-26T00:00:00+07:00').message, /selesai/);
+  assert.equal(eventState(Date.parse('2027-01-26T00:00:00Z'), true).phase, 'ended');
 });
 test('property interest is accepted and earlier values remain valid', () => {
   const settings = { webinarId: 'CU-WBN-001', consentVersion: '1.0' };

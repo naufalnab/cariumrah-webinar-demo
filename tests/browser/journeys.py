@@ -133,8 +133,8 @@ def run(playwright):
     journey(5, "Both brand logos", logos)
     journey(6, "Speaker names", lambda: [expect(page.locator(".speakers")).to_contain_text(n)
             for n in ("Ustadz Ali Hasan Bawazier", "Ustadz Abay", "Ustadz Rizki")] and None)
-    journey(7, "Event date and time", lambda: (expect(page.locator("#jadwal")).to_contain_text("Ahad, 3 Januari 2027"),
-            must(page.locator("#jadwal time").get_attribute("datetime") == "2027-01-03T20:00:00+07:00")) and None)
+    journey(7, "Event date and time", lambda: (expect(page.locator("#jadwal")).to_contain_text("Ahad, 24 Januari 2027"),
+            must(page.locator("#jadwal time").get_attribute("datetime") == "2027-01-24T10:00:00+07:00")) and None)
 
     def canonical():
         status, _, html = fetch(LANDING)
@@ -161,7 +161,7 @@ def run(playwright):
         control("enabled?value=true")
     journey(9, "Registration closed state", closed_state)
 
-    c, p = open_page(chromium, "/?utm_source=instagram&utm_medium=social&utm_campaign=webinar_hijrah_20270103", **desktop)
+    c, p = open_page(chromium, "/?utm_source=instagram&utm_medium=social&utm_campaign=webinar_hijrah_20270124", **desktop)
     journey(10, "Registration open state in staging", lambda: expect(p.locator("#registration-live")).to_be_visible())
 
     def valid_indonesian():
@@ -181,7 +181,7 @@ def run(playwright):
         must(row[20] == "REDIRECT_REQUESTED" and row[21], "redirect not recorded")
     journey(25, "WhatsApp redirect (test destination)", automatic_redirect)
     journey(29, "UTM values persist to the CRM row", lambda: must(control("rows")[0][12:15] ==
-            ["instagram", "social", "webinar_hijrah_20270103"], str(control("rows")[0][12:17])))
+            ["instagram", "social", "webinar_hijrah_20270124"], str(control("rows")[0][12:17])))
     c.close()
 
     def international():

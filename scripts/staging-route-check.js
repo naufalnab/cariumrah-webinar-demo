@@ -31,7 +31,7 @@ const status = async () => (await (await call('/api/registration-status', { head
 const body = { webinar_id: 'CU-WBN-001', consent_version: '1.0', full_name: 'Peserta Uji',
   domicile: 'Surabaya', whatsapp: '081200000041', primary_interest: 'property',
   webinar_consent: true, marketing_consent: false,
-  attribution: { utm_source: 'instagram', utm_campaign: 'webinar_hijrah_20270103' } };
+  attribution: { utm_source: 'instagram', utm_campaign: 'webinar_hijrah_20270124' } };
 async function register(overrides = {}) {
   const response = await call('/api/register', { method: 'POST',
     headers: { Origin: web, 'Content-Type': 'application/json', 'Idempotency-Key': randomUUID() },

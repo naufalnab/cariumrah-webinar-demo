@@ -1,5 +1,5 @@
-// Confirmed schedule. No end time or duration is defined, so none is assumed.
-export const eventStart = '2027-01-03T20:00:00+07:00';
+// Scheduled for 10:00–12:00 WIB. Completion is confirmed manually.
+export const eventStart = '2027-01-24T10:00:00+07:00';
 // Set to true only after the organiser confirms the webinar is over.
 export const eventEnded = false;
 // Set to true to announce that registration has closed.
