@@ -4,6 +4,7 @@ Run: WEBKIT_PATH=... python3 tests/browser/journeys.py
 """
 import json
 import os
+import shutil
 import subprocess
 import time
 import urllib.error
@@ -167,7 +168,7 @@ def run(playwright):
     def valid_indonesian():
         live = fill(p, "0812 3456 7890", "Siti Nur’aini Ünal")
         live.screenshot(path=str(SHOTS / "form-desktop.png"), animations="disabled")
-        live.get_by_role("button", name="Daftar & Masuk Grup WhatsApp").dblclick()
+        live.get_by_role("button", name="Daftar Gratis & Masuk Grup WhatsApp").dblclick()
         expect(live.get_by_text("Pendaftaran Berhasil!")).to_be_visible()
         live.screenshot(path=str(SHOTS / "confirmation-desktop.png"), animations="disabled")
         must(control("rows")[0][4] == "+6281234567890")
@@ -213,7 +214,7 @@ def run(playwright):
         p.route("**/api/register", lose_first_reply)
         before = len(control("rows"))
         live = fill(p, "081200000019")
-        button = live.get_by_role("button", name="Daftar & Masuk Grup WhatsApp")
+        button = live.get_by_role("button", name="Daftar Gratis & Masuk Grup WhatsApp")
         button.click()
         expect(live.get_by_role("status")).to_contain_text("Koneksi terputus")
         expect(live.get_by_text("Pendaftaran Berhasil!")).to_be_hidden()
@@ -261,7 +262,7 @@ def run(playwright):
         live = fill(p, "081200000024")
         live.screenshot(path=str(SHOTS / "form-mobile.png"), animations="disabled")
         must(p.evaluate("document.documentElement.scrollWidth <= innerWidth"), "overflow")
-        live.get_by_role("button", name="Daftar & Masuk Grup WhatsApp").click()
+        live.get_by_role("button", name="Daftar Gratis & Masuk Grup WhatsApp").click()
         link = live.get_by_role("link", name="Masuk Grup WhatsApp")
         expect(link).to_be_visible()
         live.screenshot(path=str(SHOTS / "confirmation-mobile.png"), animations="disabled")
@@ -316,7 +317,7 @@ def run(playwright):
 
 
 if ROUTE_BUILD:
-    subprocess.run(["npm", "run", "build:route"], cwd=ROOT, check=True, env={**os.environ, "API_ORIGIN": ""})
+    subprocess.run([shutil.which("npm") or "npm", "run", "build:route"], cwd=ROOT, check=True, env={**os.environ, "API_ORIGIN": ""})
 server = subprocess.Popen(["node", "scripts/staging-server.js"] + (["--route"] if ROUTE_BUILD else []), cwd=ROOT, stdout=subprocess.PIPE, text=True,
                           env={**os.environ, "WEB_PORT": "4183", "API_PORT": "4184"})
 try:
