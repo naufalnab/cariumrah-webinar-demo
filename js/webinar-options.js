@@ -1,6 +1,7 @@
 export const interests = {
   settle: 'Ingin menetap di Madinah',
   business: 'Ingin membuka usaha',
+  property: 'Tertarik properti atau investasi',
   work: 'Ingin bekerja',
   study: 'Ingin belajar atau menuntut ilmu',
   requirements: 'Ingin mengetahui peluang dan persyaratan hijrah',

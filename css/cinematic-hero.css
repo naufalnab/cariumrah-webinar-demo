@@ -68,12 +68,6 @@
   letter-spacing: -0.01em;
 }
 
-.brand-sub {
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-sandstone);
-}
 
 .nav-links {
   display: flex;
@@ -455,4 +449,34 @@
   .cinematic-progress {
     display: none;
   }
+}
+
+/* CU-MK-004 V003: partner lockup. Cari Umrah stays the primary mark; the partner
+   logo keeps its own square artwork and colours. */
+.brand-group { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.partner-lockup { display: flex; align-items: center; gap: 8px; padding-left: 14px; border-left: 1px solid rgba(234, 217, 181, 0.32); color: var(--color-cream); }
+.partner-lockup img { width: 46px; height: 46px; display: block; flex-shrink: 0; }
+.partner-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-sandstone); }
+.partner-name { font-size: 13px; font-weight: 700; white-space: nowrap; }
+@media (max-width: 1100px) { .partner-name { display: none; } }
+@media (max-width: 420px) {
+  .brand-group { gap: 8px; }
+  .partner-lockup { gap: 6px; padding-left: 8px; }
+  .partner-lockup img { width: 40px; height: 40px; }
+  .partner-label { font-size: 9px; letter-spacing: 0.06em; }
+}
+
+/* Alternative hero without architectural artwork (plainHero or ?hero=plain). */
+.hero-plain .cinematic-media { background: radial-gradient(120% 90% at 80% 20%, #12594f 0%, #073d36 55%, #052c27 100%); }
+@media (max-width: 360px) {
+  .brand-group { gap: 6px; }
+  .brand-link { gap: 6px; }
+  .brand-link img { width: 34px; height: 28px; }
+  .brand-name { font-size: 15px; }
+  .partner-label { display: none; }
+}
+/* Without scroll scrubbing the hero is in normal flow, so let its copy set the height. */
+@media (prefers-reduced-motion: reduce) and (max-width: 768px) {
+  .cinematic-sticky { min-height: 100svh; }
+  .cinematic-content { position: relative; inset: auto; min-height: 100svh; padding-top: 140px; }
 }

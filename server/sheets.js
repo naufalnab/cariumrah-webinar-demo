@@ -1,13 +1,10 @@
-import { JWT } from 'google-auth-library';
+import { createSheetsAuth } from './sheets-auth.js';
 
 let auth;
 export async function sheetsRequest(path = '', options = {}) {
-  auth ??= new JWT({
-    email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-    key: process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-    scopes: ['https://www.googleapis.com/auth/spreadsheets'],
-  });
+  auth ??= createSheetsAuth();
   const { token } = await auth.getAccessToken();
+  if (!token) throw new Error('SHEETS_AUTH_UNAVAILABLE');
   const response = await fetch('https://sheets.googleapis.com/v4/spreadsheets/' +
     encodeURIComponent(process.env.GOOGLE_SHEETS_SPREADSHEET_ID) + path, {
     ...options,

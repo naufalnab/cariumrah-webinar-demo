@@ -1,4 +1,4 @@
-/* Cari Umrah x Umrah Provider — CU-MK-004 V002
+/* Cari Umrah x Umroh Provider — CU-MK-004 V002
    Framework-free scroll-driven cinematic video & narrative chapter engine */
 
 export function initCinematicScroll() {

@@ -1,12 +1,13 @@
 """Exercise the actual static page with an isolated HTTP API mock."""
 import json
+import os
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "artifacts/cu-mk-004/screenshots"
+OUT = ROOT / os.environ.get("EVIDENCE_DIR", "artifacts/cu-mk-004/v003/continuation") / "screenshots"
 OUT.mkdir(parents=True, exist_ok=True)
 TOKEN = "x" * 43
 ROUTE = f"/api/whatsapp-redirect?t={TOKEN}"
@@ -24,6 +25,8 @@ class Server(SimpleHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             pass
 
+# The page loads many modules at once; the default backlog of 5 can reset connections.
+ThreadingHTTPServer.request_queue_size = 128
 server = ThreadingHTTPServer(("127.0.0.1", 0), Server)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 origin = f"http://127.0.0.1:{server.server_port}"
@@ -93,7 +96,7 @@ def run(browser, context_options, label):
 
 with sync_playwright() as playwright:
     chromium = playwright.chromium.launch()
-    webkit = playwright.webkit.launch()
+    webkit = playwright.webkit.launch(executable_path=os.environ.get("WEBKIT_PATH") or None)
     results = [
         run(chromium, {"viewport": {"width": 1440, "height": 900}}, "desktop-chromium"),
         run(chromium, {**playwright.devices["Pixel 7"], "reduced_motion": "reduce"}, "mobile-chromium"),
