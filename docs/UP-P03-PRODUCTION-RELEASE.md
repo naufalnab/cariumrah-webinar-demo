@@ -92,3 +92,4 @@ Bukti: `artifacts/up-p03/`.
 - Bila Google Sheets gagal tepat saat redirect, peserta melihat pesan error alih-alih masuk grup.
 - Project Vercel berada di paket Hobby, yang menurut ketentuan Vercel untuk penggunaan non-komersial. Perlu ditinjau pemilik.
 - 2FA akun Vercel belum aktif.
+- Laporan belum disalin ke Google Drive: folder proyek webinar tidak ditemukan dari akun yang login.
