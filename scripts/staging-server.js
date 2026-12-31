@@ -8,7 +8,7 @@ import { extname, resolve, sep } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { PGlite } from '@electric-sql/pglite';
 import { handler } from '../server/http.js';
-import { allowAttempt, confirmLead, registerLead, requestRedirect } from '../server/storage.js';
+import { allowAttempt, reconcile, registerLead, requestRedirect } from '../server/storage.js';
 
 process.env.REGISTRATION_HASH_SECRET = randomBytes(32).toString('hex');
 const root = resolve(process.argv.includes('--route') ? 'dist-route' : '.');
@@ -20,18 +20,14 @@ const api = `http://127.0.0.1:${apiPort}`;
 const db = new PGlite();
 await db.exec(await readFile('server/schema.sql', 'utf8'));
 const sheet = new Map();
+const clicks = new Map();
 let failures = 0;
 let enabled = true;
-const persist = async (row, values) => {
-  if (failures > 0) { failures--; throw Error('SHEETS_503'); }
-  sheet.set(row, values);
-};
-const redirect = async (row, id, at) => {
-  const values = sheet.get(row);
-  if (values?.[0] !== id || values[19] !== 'REGISTERED') return false;
-  sheet.set(row, Object.assign([...values], { 20: 'REDIRECT_REQUESTED', 21: at }));
-  return true;
-};
+const failing = () => { if (failures > 0) { failures--; throw Error('SHEETS_503'); } };
+const persist = async (values) => { failing(); sheet.set(values[0], values); };
+const redirect = async (id, at) => { failing(); if (!clicks.has(id)) clicks.set(id, at); };
+const view = () => [...sheet.values()].map((values) => Object.assign([...values], clicks.has(values[0])
+  ? { 20: 'REDIRECT_REQUESTED', 21: clicks.get(values[0]) } : {}));
 const dependencies = {
   get settings() {
     return { enabled, origins: [web], landingPage: web + '/', destination: api + '/staging/group',
@@ -40,6 +36,7 @@ const dependencies = {
   allowAttempt: (ip) => allowAttempt(ip, db),
   registerLead: (data, settings) => registerLead(data, settings, db, persist),
   requestRedirect: (token) => requestRedirect(token, db, redirect),
+  recover: () => reconcile(db, { limit: 1, persist, persistRedirect: redirect }),
 };
 
 const send = (response, status, type, body) => {
@@ -56,11 +53,8 @@ async function control(url, response) {
   if (url.pathname === '/staging/enabled') enabled = url.searchParams.get('value') === 'true';
   if (url.pathname === '/staging/reset-rate') await db.query('DELETE FROM webinar_rate');
   if (url.pathname === '/staging/expire-tickets') await db.query("UPDATE webinar_ticket SET expires_at = NOW() - interval '1 second'");
-  if (url.pathname === '/staging/reconcile') {
-    const { rows } = await db.query('SELECT * FROM webinar_lead WHERE pending_row IS NOT NULL ORDER BY row_number');
-    for (const lead of rows) await confirmLead(lead, db, persist);
-  }
-  send(response, 200, 'application/json', JSON.stringify({ rows: [...sheet.values()] }));
+  if (url.pathname === '/staging/reconcile') await reconcile(db, { persist, persistRedirect: redirect });
+  send(response, 200, 'application/json', JSON.stringify({ rows: view() }));
 }
 
 createServer(async (request, response) => {

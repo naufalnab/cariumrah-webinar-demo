@@ -1,6 +1,6 @@
 import { sheetsAuthConfigured } from './sheets-auth.js';
 import { inviteUrl, validate } from './validation.js';
-import { allowAttempt, registerLead, requestRedirect } from './storage.js';
+import { allowAttempt, reconcile, registerLead, requestRedirect } from './storage.js';
 
 const messages = {
   INVALID: 'Periksa kembali data pendaftaran Anda.',
@@ -53,7 +53,8 @@ async function readBody(request) {
 }
 
 export function handler(route, dependencies = {}) {
-  const operations = { allowAttempt, registerLead, requestRedirect, ...dependencies };
+  const operations = { allowAttempt, registerLead, requestRedirect, recover: () => reconcile(undefined, { limit: 1 }),
+    ...dependencies };
   return async (request, response) => {
     const settings = operations.settings ?? config();
     const origin = request.headers.origin;
@@ -108,6 +109,8 @@ export function handler(route, dependencies = {}) {
       const data = validate(body, settings);
       if (!data) return fail(response, 400, 'INVALID');
       const token = await operations.registerLead(data, settings);
+      // Sheets just answered, so retry one older CRM write. Never fails this registration.
+      try { await operations.recover(); } catch {}
       return json(response, 200, { success: true, registration_status: 'REGISTERED',
         redirect_url: '/api/whatsapp-redirect?t=' + token });
     } catch {

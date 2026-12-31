@@ -87,9 +87,12 @@ def fill(page, phone, name="Peserta Uji"):
 
 
 def run(playwright):
-    chromium = playwright.chromium.launch()
+    # ENGINE=webkit runs every journey on WebKit; DEVICE="iPhone 13" adds mobile Safari emulation.
+    chromium = getattr(playwright, os.environ.get("ENGINE", "chromium")).launch()
     webkit = playwright.webkit.launch(executable_path=os.environ.get("WEBKIT_PATH") or None)
     desktop = {"viewport": {"width": 1440, "height": 900}}
+    if os.environ.get("DEVICE"):
+        desktop = dict(playwright.devices[os.environ["DEVICE"]])
     mobile = playwright.devices["iPhone 13"]
     context, page = open_page(chromium, **desktop)
 
@@ -108,14 +111,14 @@ def run(playwright):
 
     def cinematic():
         page.wait_for_function("document.querySelector('#cinematic-video').duration > 0", timeout=8000)
-        page.mouse.wheel(0, 1800)
+        page.evaluate("window.scrollBy(0, 1800)")
         page.wait_for_function("document.querySelector('#cinematic-video').currentTime > 0.5", timeout=8000)
     journey(3, "Cinematic hero scrubs with scroll", cinematic)
 
     def reduced():
         c, p = open_page(chromium, reduced_motion="reduce", **desktop)
         expect(p.locator(".cinematic-poster")).to_be_visible()
-        p.mouse.wheel(0, 1800)
+        p.evaluate("window.scrollBy(0, 1800)")
         p.wait_for_timeout(600)
         must(p.evaluate("document.querySelector('#cinematic-video').currentTime") == 0)
         c.close()

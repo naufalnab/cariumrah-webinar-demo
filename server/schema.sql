@@ -18,3 +18,5 @@ CREATE TABLE IF NOT EXISTS webinar_rate (
   hits integer NOT NULL,
   PRIMARY KEY (bucket, client_key)
 );
+ALTER TABLE webinar_lead ADD COLUMN IF NOT EXISTS sync_claimed_at timestamptz;
+ALTER TABLE webinar_lead ADD COLUMN IF NOT EXISTS redirect_synced boolean NOT NULL DEFAULT false;

@@ -47,6 +47,7 @@ export function crmRequests(existing = []) {
     description: 'Dikelola oleh API. Pertahankan posisi baris.', warningOnly: true } } });
   for (const [index, values] of Object.entries(statuses)) {
     const column = Number(index);
+    if (column === 20) continue; // computed from the redirect log
     requests.push({ setDataValidation: { range: range(lead, 1, rowLimit, column, column + 1),
       rule: { condition: { type: 'ONE_OF_LIST', values: values.map((value) => ({ userEnteredValue: value })) },
         strict: true, showCustomUi: true } } });
